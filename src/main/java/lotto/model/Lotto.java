@@ -2,10 +2,9 @@ package lotto.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import lotto.util.ErrorMessage;
+import lotto.util.Validator;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -23,14 +22,7 @@ public class Lotto {
 
     private void validate(List<Integer> numbers) {
         validateLottoSize(numbers);
-        validateDuplication(numbers);
-    }
-
-    private void validateDuplication(List<Integer> numbers) {
-        Set<Integer> removedDuplication = new HashSet<>(numbers);
-        if (removedDuplication.size() != numbers.size()) {
-            throw new IllegalArgumentException(ErrorMessage.DUPLICATE_NUMBER.getMessage());
-        }
+        Validator.validateDuplication(numbers, ErrorMessage.DUPLICATE_NUMBER);
     }
 
     private static void validateLottoSize(List<Integer> numbers) {
