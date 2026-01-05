@@ -44,7 +44,7 @@ public class Lottos {
             int matchWinningNumber = lotto.matchWinningNumber(winningNumber.getNumbers());
             boolean hasBonusNumber = lotto.hasBonusNumber(bonusNumber.getNumber());
             Rank rank = Rank.calculate(matchWinningNumber, hasBonusNumber);
-            rankResult.merge(rank,1, Integer::sum);
+            rankResult.merge(rank, 1, Integer::sum);
         }
     }
 

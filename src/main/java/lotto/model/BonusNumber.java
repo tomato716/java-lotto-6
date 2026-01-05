@@ -34,13 +34,17 @@ public class BonusNumber {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_BLANK.getMessage());
         }
-    }private int parseInt(String input) {
+    }
+
+    private int parseInt(String input) {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.INPUT_NOT_NUMBER.getMessage());
         }
-    }private void validatePositive(int value) {
+    }
+
+    private void validatePositive(int value) {
         if (value <= 0) {
             throw new IllegalArgumentException(ErrorMessage.NOT_POSITIVE_NUMBER.getMessage());
         }

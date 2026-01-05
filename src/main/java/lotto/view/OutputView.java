@@ -24,7 +24,8 @@ public class OutputView {
             if (rank == Rank.MISS) {
                 continue;
             }
-            System.out.printf("%d개 %s - %d개\n", rank.getMatchCount(), rank.getMessage(), rankResult.getOrDefault(rank, 0));
+            System.out.printf("%d개 %s - %d개\n", rank.getMatchCount(), rank.getMessage(),
+                    rankResult.getOrDefault(rank, 0));
         }
     }
 
